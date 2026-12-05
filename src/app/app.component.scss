@@ -469,7 +469,7 @@
 
 //-- ТЕКСТА
 
-.textourOffer {
+.yellowText {
   color: var(--color-yellow);
   font-weight: 400;
   font-size: 24px;
@@ -477,7 +477,7 @@
   letter-spacing: 0%;
 }
 
-.h2-bestProgramms {
+.h2-heading {
   color: var(--color-gray);
   font-weight: 800;
   font-size: 32px;
@@ -546,3 +546,307 @@
   white-space: pre-line;
 }
 
+
+
+//--- ЧЕТВЕРТЫЙ БЛОК С КАРТИНКАМИ НАПРАВЛЕНИЙ И БЛОГ О ПУТЕШЕСТВИЯХ
+
+
+.journeysSection {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 1920px;
+  height: 666px;
+
+  margin: 100px auto 0;
+}
+
+// ДВА КОНТЕЙНЕРА четвертого блока: КАРТИНКИ И ТЕКСТ
+
+.popularDestinationsContainer {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.travelBlog {
+  width: 100%;
+  margin-top: 120px;
+  padding: 60px 0;
+  background-color: #f3f5f4;
+}
+
+
+
+
+// ПЕРВЫЙ БЛОК 4Й СЕКЦИИ
+
+.blockWithTextAboutDirections {
+  text-align: center;
+}
+
+.direction {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+}
+
+ 
+
+.direction-image {
+  display:  block;
+  width: 380px;
+  height: 500px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.direction-image2 {
+  position: absolute;
+  left: 315px;
+  top: 50px;
+  width: 65px;
+  height: 32x;
+  z-index: 2;
+  border-radius: 4px 0 4px 4px; 
+}
+
+.direction-image3 {
+  position: static;
+  display: block;
+  width: 86px;
+  height: 40px;
+  flex-shrink: 0;
+  object-fit: contain;
+
+
+}
+
+.direction h3 {
+  margin: 0 0 5px;
+  font-size: 22px;
+}
+
+.direction p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.blure {
+  content: '';
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 90px;
+  width: 380px;
+  z-index: 2;
+  position: absolute;
+  bottom: 0;
+  top: 410px;
+  left: 0;
+  backdrop-filter: blur(2px);
+  top: 410px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+
+ 
+ 
+ 
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.direction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.textOnBlure {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 24px;
+  left: 32px;
+}
+
+.textOnBlure2 {
+  color: var(--color-primary);
+  font-weight: 400;
+  font-size: 14px;
+  left: 32px;
+}
+
+
+.directionRating-button {
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  width: 244px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 1,2%;
+  top: 50px;
+  border-radius: 4px;
+
+  display: block;
+  margin: 50px auto 0;
+}
+
+
+// ВТОРОЙ БЛОК 4Й СЕКЦИИ
+
+
+.blockWithTextAboutTravels {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+
+.travels {
+  display: flex;
+  gap: 20px;
+  padding: 15px;
+  min-width: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.travel-image {
+  width: 230px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.travel-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.travelTitle {
+  margin: 0 0 10px;
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: text-decoration 0.2s ease;
+
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--color-gray);
+
+  &:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.travel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-size: 12px;
+}
+
+.anotherMaterials-button {
+  display: block;
+  margin: 30px auto 0;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  width: 220px;
+  height: 52px;
+}
+
+.travel-date {
+  color: var(--color-yellow);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.travel-link {
+  text-decoration: none;
+  color: var(--color-secondary);
+}
+
+// КОНТЕЙНЕР С ТЕКСТОМ И БЛОКОМ С КАРТИНКАМИ ВТОРОГО БЛОКА 4Й СЕКЦИИ
+
+.travelBlog-container {
+  max-width: 1180px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+
+// СТИЛИ УВЕДОМЛЕНИЙ
+.messages-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  position: relative;
+  width: 350px;
+  height: 90px;
+}
+
+.message__background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 1;
+}
+
+.message__icon {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  left: 20px;
+  top: 22px;
+  z-index: 2;
+}
+
+.message__content {
+  position: absolute;
+  left: 85px;
+  top: 15px;
+  z-index: 2;
+  color: white;
+}
+
+.message__content h3 {
+  margin: 0 0 5px;
+}
+
+.message__content p {
+  margin: 0;
+}
+
+.message__close {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  cursor: pointer;
+}

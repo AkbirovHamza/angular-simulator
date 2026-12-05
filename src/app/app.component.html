@@ -145,14 +145,14 @@
 "consectetur"и занялся его поисками в классической латинской
 литературе.</pre>
 
-        <button id="tour-program-button" class="tourProgrammButton" type="button">Программа тура</button>
+        <button type="button" (click)="showSuccess()" id="tour-program-button" class="tourProgrammButton" type="button">Программа тура</button>
       </div>
     </section>
 
     <section class="bestProgramsSection">
       <div class="informationAboutProgram">
-        <p class="textourOffer">наше предложение</p>
-        <h2 class="h2-bestProgramms">Лучшие программы для тебя</h2>
+        <p class="yellowText">наше предложение</p>
+        <h2 class="h2-heading">Лучшие программы для тебя</h2>
         <pre class="bigText">Его корни уходят в один фрагмент классической латыни 45 года
 н.э., то есть более двух тысячелетий назад. Ричард МакКлинток,
 профессор латыни из колледжа.</pre>
@@ -172,7 +172,7 @@
           </div>
         }
 
-        <button id="prices-program-button" class="pricesProgrammButton" type="button">Стоимость программ</button>
+        <button type="button" (click)="showInfo()" id="prices-program-button" class="pricesProgrammButton" type="button">Стоимость программ</button>
       </div>
 
       <div class="imagesOfTours">
@@ -182,5 +182,143 @@
         <img src="images/ImageGreenMountains.png" alt="ImageGreenMountains" class="ImageGreenMountains">
       </div>
     </section>
+
+    <section class="journeysSection">
+
+      <div class="blockWithTextAboutDirections">
+        <p class="yellowText">по версии отдыхающих</p>
+        <h2 class="h2-heading">Популярные направления</h2>
+      </div>
+
+      <div class="popularDestinationsContainer">
+
+        @for (direction of directions; track direction.title) {
+          <div class="direction">
+            <img
+              [src]="'images/' + direction.Image + '.png'"
+              [alt]="direction.title"
+              class="direction-image" 
+            >
+
+            <div class="blure">
+              <div class="direction-info">
+                <p class="textOnBlure">{{ direction.description }}</p>
+                <p class="textOnBlure2">{{ direction.description2 }}</p>
+              </div>
+
+              <img
+              [src]="'images/' + direction.Image3 + '.svg'"
+              [alt]="direction.title3"
+              class="direction-image3" 
+              >
+            </div>
+
+
+            <img
+              [src]="'images/' + direction.Image2 + '.svg'"
+              [alt]="direction.title2"
+              class="direction-image2" 
+            >
+
+
+          </div>
+        }
+            
+        
+      </div>
+
+      <button type="button" (click)="showError()" id="directionRating-button" class="directionRating-button">
+          Рейтинг направлений
+      </button>
+
+      
+
+      <div class="travelBlog">
+
+        <div class="blockWithTextAboutTravels">
+          <p class="yellowText">делимся впечатлениями</p>
+          <h2 class="h2-heading">Блог о путешествиях</h2>
+        </div>
+
+        <div class="travelBlog-container">
+
+          @for (travel of travels; track travel.title) {
+            <article class="travels">
+              <img
+                [src]="'images/' + travel.Image + '.png'"
+                [alt]="travel.title"
+                class="travel-image"
+              >
+
+              <div class="travel-content">
+                <h3 class="travelTitle">{{ travel.title }}</h3>
+                <p class="textForCards">{{ travel.description }}</p>
+
+                <div class="travel-footer">
+                  <span class="travel-date">{{ travel.date }}</span>
+                  <a [href]="travel.link" class="travel-link">{{travel.link}}</a>
+                </div>
+              </div>
+            </article>
+          }
+
+        </div>
+
+        <button type="button" (click)="showWarn()" id="another-materials-button" class="anotherMaterials-button" type="button">
+          Другие материалы
+        </button>
+
+      </div>
+
+    </section>
+
+    <ng-template #messageTemplate let-message>
+      <div class="message">
+
+        <!-- Фон карточки -->
+        <img
+          src="images/messageWindow-image.png"
+          alt=""
+          class="message__background"
+        >
+
+        <!-- Иконка слева -->
+        <img
+          src="images/message-icon.svg"
+          alt=""
+          class="message__icon"
+        >
+
+        <!-- Текст сообщения -->
+        <div class="message__content">
+          <h3>{{ getMessageTitle(message.type) }}</h3>
+          <p>{{ message.Content }}</p>
+        </div>
+
+        <!-- Кнопка закрытия -->
+        <img
+          src="images/closeButton-icon.svg"
+          alt="Закрыть"
+          class="message__close"
+          (click)="closeMessage(message.id)"
+        >
+
+      </div>
+    </ng-template>
+
+
+    <div class="messages-container">
+      @for (message of messages; track message.id) {
+        <ng-container
+          [ngTemplateOutlet]="messageTemplate"
+          [ngTemplateOutletContext]="{ $implicit: message }"
+        ></ng-container>
+      }
+  </div>
+    
+
+    
   </main>
+
+  
 }
