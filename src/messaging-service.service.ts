@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Message } from './app/interfaces/Message';
+import { IMessage } from './app/interfaces/Message';
 import { MessageType } from './enums/MessageType';
 
 @Injectable({
@@ -7,14 +7,14 @@ import { MessageType } from './enums/MessageType';
 })
 export class MessagingServiceService {
   
-  messages: Message[] = [];
+  messages: IMessage[] = [];
 
   closeMessage(id: number): void {
     this.messages = this.messages.filter(message => message.id !== id);
   }
   
-  addMessage(message: Message): void {
-  const newMessage: Message = {
+  addMessage(message: IMessage): void {
+  const newMessage: IMessage = {
     ...message,
     id: Date.now()
   };

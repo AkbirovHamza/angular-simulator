@@ -4,13 +4,14 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class StorageServiceService {
+
   setItem<T>(key: string, value: T): void {
-    const newValue = JSON.stringify(value);
+    const newValue: string = JSON.stringify(value);
     localStorage.setItem(key, newValue);
   }
 
   getItem<T>(key: string): T | null {
-    const value = localStorage.getItem(key);
+    const value: string | null = localStorage.getItem(key);
 
     if (value === null) {
       return null;

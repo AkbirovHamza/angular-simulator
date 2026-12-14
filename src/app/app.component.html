@@ -145,7 +145,7 @@
 "consectetur"и занялся его поисками в классической латинской
 литературе.</pre>
 
-        <button type="button" (click)="showSuccess()" id="tour-program-button" class="tourProgrammButton" type="button">Программа тура</button>
+        <button (click)="showSuccess()" id="tour-program-button" class="tourProgrammButton" type="button">Программа тура</button>
       </div>
     </section>
 
@@ -157,7 +157,7 @@
 н.э., то есть более двух тысячелетий назад. Ричард МакКлинток,
 профессор латыни из колледжа.</pre>
 
-        @for (feature of features; track feature.title) {
+        @for (feature of IFeature; track feature.title) {
           <div class="feature">
             <img
               [src]="'images/' + feature.Image + '.svg'"
@@ -192,34 +192,30 @@
 
       <div class="popularDestinationsContainer">
 
-        @for (direction of directions; track direction.title) {
+        @for (IDirection1 of IDirection; track IDirection1.title) {
           <div class="direction">
             <img
-              [src]="'images/' + direction.Image + '.png'"
-              [alt]="direction.title"
+              [src]="'images/' + IDirection1.Image + '.png'"
+              [alt]="IDirection1.title"
               class="direction-image" 
             >
 
-            <div class="blure">
-              <div class="direction-info">
-                <p class="textOnBlure">{{ direction.description }}</p>
-                <p class="textOnBlure2">{{ direction.description2 }}</p>
-              </div>
-
-              <img
-              [src]="'images/' + direction.Image3 + '.svg'"
-              [alt]="direction.title3"
-              class="direction-image3" 
-              >
+            <div class="direction-rating">
+              <img src="images/star-icon.svg" alt="Звезда">
+              <span>{{ IDirection1.rating }}</span>
             </div>
 
+            <div class="blure">
+              <div class="direction-info">
+                <p class="textOnBlure">{{ IDirection1.description }}</p>
+                <p class="textOnBlure2">{{ IDirection1.description2 }}</p>
+              </div>
 
-            <img
-              [src]="'images/' + direction.Image2 + '.svg'"
-              [alt]="direction.title2"
-              class="direction-image2" 
-            >
+              <div class="direction-price">
+                <span>{{ IDirection1.price }} &dollar;</span>
+              </div>
 
+            </div>
 
           </div>
         }
@@ -242,21 +238,21 @@
 
         <div class="travelBlog-container">
 
-          @for (travel of travels; track travel.title) {
+          @for (ITravel of ITravels; track ITravel.title) {
             <article class="travels">
               <img
-                [src]="'images/' + travel.Image + '.png'"
-                [alt]="travel.title"
+                [src]="'images/' + ITravel.Image + '.png'"
+                [alt]="ITravel.title"
                 class="travel-image"
               >
 
               <div class="travel-content">
-                <h3 class="travelTitle">{{ travel.title }}</h3>
-                <p class="textForCards">{{ travel.description }}</p>
+                <h3 class="travelTitle">{{ ITravel.title }}</h3>
+                <p class="textForCards">{{ ITravel.description }}</p>
 
                 <div class="travel-footer">
-                  <span class="travel-date">{{ travel.date }}</span>
-                  <a [href]="travel.link" class="travel-link">{{travel.link}}</a>
+                  <span class="travel-date">{{ ITravel.date }}</span>
+                  <a [href]="ITravel.link" class="travel-link">{{ITravel.link}}</a>
                 </div>
               </div>
             </article>
@@ -276,11 +272,8 @@
       <div class="message">
 
         <!-- Фон карточки -->
-        <img
-          src="images/messageWindow-image.png"
-          alt=""
-          class="message__background"
-        >
+        <div class="message__background"></div>
+        
 
         <!-- Иконка слева -->
         <img

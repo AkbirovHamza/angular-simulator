@@ -61,8 +61,6 @@
   cursor: pointer;
 }
 
-/* Шапка */
-
 .header {
   padding-top: 32px;
   height: 150px;
@@ -123,8 +121,6 @@
   font-weight: 700;
   flex-shrink: 0;
 }
-
-/* Инструменты в шапке */
 
 .header__tools {
   display: flex;
@@ -188,8 +184,6 @@
   white-space: nowrap;
 }
 
-/* Основной контент */
-
 .tour-section__content {
   padding-top: 292px;
 }
@@ -207,8 +201,6 @@
 .tour-section__title span {
   display: block;
 }
-
-/* Форма поиска */
 
 .search-panel {
   display: flex;
@@ -264,7 +256,6 @@
   font-weight: 700;
 }
 
-/* Живой инпут */
 
 .live-input {
   display: flex;
@@ -313,8 +304,6 @@
   font-size: 12px;
 }
 
-/* Экран загрузки */
-
 .loading-indicator {
   position: fixed;
   inset: 0;
@@ -337,9 +326,6 @@
 }
 
 
-//--- ВТОРОЙ БЛОК С КАРТИНКАМИ ГОР И ТЕКСТОМ
-
-
 .aboutHike {
   position: relative;
   display: flex;
@@ -350,9 +336,6 @@
   margin: 100px auto 0;
 }
 
-
-
-// ДВА КОНТЕЙНЕРА второго блока: КАРТИНКИ И ТЕКСТ
 
 .imagesMountains {
   position: relative;
@@ -365,10 +348,6 @@
   width: 580px;
   height: 398px; 
 }
-
-
-//--КАРТИНКИ 
-
 
 .img-mountainsPhoto {
   position: absolute;
@@ -391,8 +370,6 @@
   top: 301px;
 }
 
-
-//--ТЕКСТ
 
 .tourProgramm {
   width: 200px;
@@ -426,7 +403,6 @@
   color: var(--color-yellow);
 }
 
-//--КНОПКА
 
 .tourProgrammButton {
   top: 410px;
@@ -437,8 +413,6 @@
   height: 52px;
 }
 
-
-//--- ТРЕТИЙ БЛОК С КАРТИНКАМИ ТУРОВ И ИНФОЙ ДЛЯ ПРОГРАММЫ ТУРОВ
 
 
 .bestProgramsSection {
@@ -452,9 +426,6 @@
   margin: 100px auto 0;
 }
 
-
-// ДВА КОНТЕЙНЕРА третьего блока: КАРТИНКИ И ТЕКСТ
-
 .informationAboutProgram {
   position: relative;
   top: 0;
@@ -466,8 +437,6 @@
   width: 500px;
   height: 510px;
 }
-
-//-- ТЕКСТА
 
 .yellowText {
   color: var(--color-yellow);
@@ -509,10 +478,6 @@
   height: 52px;
 }
 
-
-
-// --- КАРТОЧКИ С ПОМОЩЬЮ FOR 
-
 .feature {
   display: flex;
   align-items: flex-start;
@@ -546,11 +511,6 @@
   white-space: pre-line;
 }
 
-
-
-//--- ЧЕТВЕРТЫЙ БЛОК С КАРТИНКАМИ НАПРАВЛЕНИЙ И БЛОГ О ПУТЕШЕСТВИЯХ
-
-
 .journeysSection {
   position: relative;
   justify-content: center;
@@ -560,8 +520,6 @@
 
   margin: 100px auto 0;
 }
-
-// ДВА КОНТЕЙНЕРА четвертого блока: КАРТИНКИ И ТЕКСТ
 
 .popularDestinationsContainer {
     display: flex;
@@ -575,11 +533,6 @@
   padding: 60px 0;
   background-color: #f3f5f4;
 }
-
-
-
-
-// ПЕРВЫЙ БЛОК 4Й СЕКЦИИ
 
 .blockWithTextAboutDirections {
   text-align: center;
@@ -604,26 +557,7 @@
   z-index: 1;
 }
 
-.direction-image2 {
-  position: absolute;
-  left: 315px;
-  top: 50px;
-  width: 65px;
-  height: 32x;
-  z-index: 2;
-  border-radius: 4px 0 4px 4px; 
-}
 
-.direction-image3 {
-  position: static;
-  display: block;
-  width: 86px;
-  height: 40px;
-  flex-shrink: 0;
-  object-fit: contain;
-
-
-}
 
 .direction h3 {
   margin: 0 0 5px;
@@ -650,13 +584,10 @@
   top: 410px;
   left: 0;
   backdrop-filter: blur(2px);
-  top: 410px;
   border-bottom-left-radius: 32px;
   border-bottom-right-radius: 32px;
 
- 
- 
- 
+  
   padding: 0 15px;
   box-sizing: border-box;
 }
@@ -697,10 +628,6 @@
   display: block;
   margin: 50px auto 0;
 }
-
-
-// ВТОРОЙ БЛОК 4Й СЕКЦИИ
-
 
 .blockWithTextAboutTravels {
   text-align: center;
@@ -778,8 +705,6 @@
   color: var(--color-secondary);
 }
 
-// КОНТЕЙНЕР С ТЕКСТОМ И БЛОКОМ С КАРТИНКАМИ ВТОРОГО БЛОКА 4Й СЕКЦИИ
-
 .travelBlog-container {
   max-width: 1180px;
   margin: 0 auto;
@@ -789,8 +714,6 @@
   gap: 20px;
 }
 
-
-// СТИЛИ УВЕДОМЛЕНИЙ
 .messages-container {
   position: fixed;
   top: 20px;
@@ -810,24 +733,29 @@
 
 .message__background {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
+  width: 350px;
+  height: 70px;
+  top: 0;
+  left: 0;
   z-index: 1;
+  background-color: #0F172AD9;
+  border: 1px solid #FFFFFF;
+  border-radius: 10px;
+  box-sizing: border-box;
 }
 
 .message__icon {
   position: absolute;
-  width: 45px;
-  height: 45px;
-  left: 20px;
-  top: 22px;
+  width: 40px;
+  height: 40px;
+  left: 16px;
+  top: 15px;
   z-index: 2;
 }
 
 .message__content {
   position: absolute;
-  left: 85px;
+  left: 70px;
   top: 15px;
   z-index: 2;
   color: white;
@@ -835,18 +763,74 @@
 
 .message__content h3 {
   margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .message__content p {
   margin: 0;
+  font-size: 14px;
 }
 
 .message__close {
   position: absolute;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   right: 10px;
-  top: 10px;
+  top: 8px;
   z-index: 3;
   cursor: pointer;
+}
+
+.direction-rating {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 65px;
+  height: 32px;
+
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px 0 0 4px;
+
+  color: var(--color-gray);
+  font-weight: 700;
+}
+
+.direction-rating img {
+  width: 16px;
+  height: 16px;
+}
+
+.direction-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 86px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+
+  color: #FFFFFF;
+}
+
+.direction-price span {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  font-style: normal;
+  line-height: 24px;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
