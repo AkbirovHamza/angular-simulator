@@ -40,66 +40,12 @@ interface ITravels {
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
+
+  // Сервисы
   private storageService: StorageServiceService = inject(StorageServiceService);
-
-  saveLastVisit(): void {
-    this.storageService.setItem('lastVisit', new Date().toISOString());
-  }
-
-  saveQuantityVisits(): void {
-    const visits = this.storageService.getItem<number>('visits') ?? 0;
-    this.storageService.setItem('visits', visits + 1);
-  }
-
   private messagingService: MessagingServiceService = inject(MessagingServiceService);
 
-  showTest(): void {
-    console.log(this.messagingService.messages);
-  }
-
-  getMessageTitle(type: MessageType): string {
-    switch (type) {
-      case MessageType.SUCCESS:
-        return 'Success';
-
-      case MessageType.INFO:
-        return 'Info';
-
-      case MessageType.WARN:
-        return 'Warn';
-
-      case MessageType.ERROR:
-        return 'Error';
-
-      default:
-        return 'Message';
-    }
-  } 
-
-  get messages(): IMessage[] {
-    return this.messagingService.messages;
-  }
-
-  closeMessage(id: number): void {
-    this.messagingService.closeMessage(id);
-  }
-
-  showSuccess(): void {
-    this.messagingService.addMessage(this.Message[0]);
-  }
-
-  showInfo(): void {
-    this.messagingService.addMessage(this.Message[1]);
-  }
-
-  showWarn(): void {
-    this.messagingService.addMessage(this.Message[2]);
-  }
-
-  showError(): void {
-    this.messagingService.addMessage(this.Message[3]);
-  }
-
+  // Публичные свойства
   logoName: string = 'РУМТИБЕТ';
   location: string = '';
   date: string = '';
@@ -180,7 +126,7 @@ export class AppComponent {
       price: 230,
       title: 'Лояльные цены',
       description: 'Растяжка в горах',
-      description2: 'для тех, кто забоится о себе',
+      description2: 'для тех, кто заботится о себе',
       description3: 'в компании друзей'
     }
   ];
@@ -223,6 +169,7 @@ export class AppComponent {
     }
   ];
 
+  // Конструктор
   constructor() {
     this.saveLastVisit();
     this.saveQuantityVisits();
@@ -250,6 +197,63 @@ export class AppComponent {
     ]);
   }
 
+  // Публичные методы
+  saveLastVisit(): void {
+    this.storageService.setItem('lastVisit', new Date().toISOString());
+  }
+
+  saveQuantityVisits(): void {
+    const visits: number = this.storageService.getItem<number>('visits') ?? 0;
+    this.storageService.setItem('visits', visits + 1);
+  }
+
+  showTest(): void {
+    console.log(this.messagingService.messages);
+  }
+
+  getMessageTitle(type: MessageType): string {
+    switch (type) {
+      case MessageType.SUCCESS:
+        return 'Success';
+
+      case MessageType.INFO:
+        return 'Info';
+
+      case MessageType.WARN:
+        return 'Warn';
+
+      case MessageType.ERROR:
+        return 'Error';
+
+      default:
+        return 'Message';
+    }
+  }
+
+  get messages(): IMessage[] {
+    return this.messagingService.messages;
+  }
+
+  closeMessage(id: number): void {
+    this.messagingService.closeMessage(id);
+  }
+
+  showSuccess(): void {
+    this.messagingService.addMessage(this.Message[0]);
+  }
+
+  showInfo(): void {
+    this.messagingService.addMessage(this.Message[1]);
+  }
+
+  showWarn(): void {
+    this.messagingService.addMessage(this.Message[2]);
+  }
+
+  showError(): void {
+    this.messagingService.addMessage(this.Message[3]);
+  }
+
   isPrimaryColor(color: Color): boolean {
     return [
       Color.RED,
@@ -273,4 +277,6 @@ export class AppComponent {
   decreaseCounter(): void {
     this.counter--;
   }
+
 }
+ 
